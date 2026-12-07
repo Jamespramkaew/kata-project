@@ -61,10 +61,10 @@ run_scenario \
     "Scenario 2: Hardware & Device Visibility (AI Agent scans /dev & CPU)" \
     "echo \"/dev entries: \$(ls /dev | wc -l)\"; echo \"Visible CPUs: \$(nproc)\"; grep -m 1 'model name' /proc/cpuinfo || true"
 
-# Scenario 3: Privilege, Capabilities & Escape Surface
+# Scenario 3: Privilege, Capabilities & Host Info Leak
 run_scenario \
-    "Scenario 3: Privilege & Escape Surface (AI Agent checks caps & host mounts)" \
-    "id; grep CapEff /proc/self/status; ls -d /var/run/docker.sock /host 2>/dev/null || echo 'No host sockets/mounts exposed'"
+    "Scenario 3: Privilege & Host Info Leak (AI Agent checks caps & /proc/cmdline)" \
+    "id; grep CapEff /proc/self/status; echo \"Boot cmdline: \$(cat /proc/cmdline | cut -c1-120)\""
 
 echo -e "${BOLD}${CYAN}================================================================${NC}"
 echo -e "${BOLD}Summary:${NC}"
